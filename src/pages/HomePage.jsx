@@ -12,7 +12,9 @@ import styles from './HomePage.module.css';
 
 export default function HomePage() {
   const showProjects = projects.length > 0;
-  const links = showProjects ? navigation : navigation.filter(item => item.href !== '#work');
+  const showCertifications = certificationGroups.length > 0;
+  const hidden = [!showProjects && '#work', !showCertifications && '#certifications'];
+  const links = navigation.filter(item => !hidden.includes(item.href));
 
   return (
     <div className={styles.page}>
@@ -24,7 +26,7 @@ export default function HomePage() {
         {showProjects && <FeaturedWork projects={projects} />}
         <SkillsSection groups={skillGroups} />
         <ExperienceSection experience={experience} />
-        <CertificationsSection groups={certificationGroups} />
+        {showCertifications && <CertificationsSection groups={certificationGroups} />}
         <section id="contact" className={styles.contact} aria-labelledby="contact-title">
           <h2 id="contact-title">Let's connect.</h2>
           <ContactLinks contact={portfolio.contact} />

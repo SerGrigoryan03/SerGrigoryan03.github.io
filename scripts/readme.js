@@ -25,7 +25,7 @@ function contactLines(contact) {
 
 export function renderReadme({ portfolio, skillGroups, experience, projects, certificationGroups }) {
   const sections = ['Technical skills', 'Projects', 'Experience', 'Education', 'Certifications', 'Languages', 'Contact']
-    .filter(title => title !== 'Projects' || projects.length);
+    .filter(title => (title !== 'Projects' || projects.length) && (title !== 'Certifications' || certificationGroups.length));
   const lines = [
     '<!-- Generated from src/data/portfolio.js by `npm run readme`. Edit the data file, not this one. -->',
     '',
@@ -74,18 +74,20 @@ export function renderReadme({ portfolio, skillGroups, experience, projects, cer
 
   lines.push('---', '', '## Education', '');
   portfolio.education.forEach((item, index) => {
-    const period = item.location ? `${item.period} · ${item.location}` : item.period;
-    lines.push(`${index + 1}. **${item.institution}**`, '', `   ${period}`, '', `   ${item.qualification}`, '');
+    const details = [[item.period, item.location].filter(Boolean).join(' · '), item.qualification, item.status].filter(Boolean);
+    lines.push(`${index + 1}. **${item.institution}**`, '', ...details.flatMap(detail => [`   ${detail}`, '']));
   });
 
-  lines.push('---', '', '## Certifications', '');
-  certificationGroups.forEach(group => {
-    lines.push(`### ${group.title}`, '', '| Credential | Issuer | Valid from | Valid until |', '| :--- | :--- | :--- | :--- |');
-    group.items.forEach(item => {
-      lines.push(`| ${link(item.title, item.url)} | ${item.issuer} | ${formatDate(item.validFrom)} | ${formatDate(item.validUntil)} |`);
+  if (certificationGroups.length) {
+    lines.push('---', '', '## Certifications', '');
+    certificationGroups.forEach(group => {
+      lines.push(`### ${group.title}`, '', '| Credential | Issuer | Valid from | Valid until |', '| :--- | :--- | :--- | :--- |');
+      group.items.forEach(item => {
+        lines.push(`| ${link(item.title, item.url)} | ${item.issuer} | ${formatDate(item.validFrom)} | ${formatDate(item.validUntil)} |`);
+      });
+      lines.push('');
     });
-    lines.push('');
-  });
+  }
 
   lines.push('---', '', '## Languages', '', portfolio.languages.join(' · '), '', '---', '', '## Contact', '', ...contactLines(portfolio.contact));
   return `${lines.join('\n')}\n`;

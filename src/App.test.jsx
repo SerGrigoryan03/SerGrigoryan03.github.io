@@ -89,11 +89,11 @@ test('hero retains its placeholder when no portrait is configured', () => {
 });
 
 test('projects without a public URL do not create fake links', () => {
-  render(<ProjectCard project={projects[0]} />);
+  render(<ProjectCard project={{ ...projects[0], url: null }} />);
   expect(screen.queryByRole('link')).not.toBeInTheDocument();
 });
 
 test('projects without an image show a placeholder', () => {
-  render(<ProjectCard project={projects[0]} />);
+  render(<ProjectCard project={{ ...projects[0], image: null }} />);
   expect(screen.getByText('Project image coming soon')).toBeInTheDocument();
 });

@@ -6,7 +6,11 @@ import nextjsLogo from '../../assets/brands/nextjs/nextjs.svg';
 import gitLogo from '../../assets/brands/git/git.svg';
 import githubLogo from '../../assets/brands/github/github-white.svg';
 import javascriptLogo from '../../assets/brands/javascript/javascript.svg';
+import { siDocker, siMongodb, siNestjs, siPostgresql, siRedis } from 'simple-icons';
 import styles from './TechnologyOrbit.module.css';
+
+// simple-icons ships single-path marks; render them in their brand colour.
+const brandIcon = icon => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#${icon.hex}" d="${icon.path}"/></svg>`)}`;
 
 // React Native uses the React atom mark; keep its name visible to distinguish it.
 const logos = {
@@ -18,6 +22,11 @@ const logos = {
   Git: gitLogo,
   GitHub: githubLogo,
   JavaScript: javascriptLogo,
+  NestJS: brandIcon(siNestjs),
+  PostgreSQL: brandIcon(siPostgresql),
+  MongoDB: brandIcon(siMongodb),
+  Redis: brandIcon(siRedis),
+  Docker: brandIcon(siDocker),
 };
 
 const ORBIT_DURATION_SECONDS = 24;

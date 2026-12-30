@@ -38,10 +38,10 @@ export default function AboutSection({ profile }) {
             {profile.education.map(item => <li key={item.institution}>
               <div className={styles.educationHeading}>
                 <span className={styles.educationIcon}><Icon type="education" /></span>
-                <div><h4>{item.institution}</h4><p>{item.qualification}</p></div>
+                <div><h4>{item.institution}</h4>{item.qualification && <p>{item.qualification}</p>}</div>
               </div>
               {item.status && <p className={styles.studyStatus}>{item.status}</p>}
-              <p className={styles.educationPeriod}>{item.period}{item.location && ` · ${item.location}`}</p>
+              {(item.period || item.location) && <p className={styles.educationPeriod}>{[item.period, item.location].filter(Boolean).join(' · ')}</p>}
             </li>)}
           </ol>
         </div>

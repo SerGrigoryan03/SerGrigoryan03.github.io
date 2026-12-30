@@ -1,7 +1,22 @@
 import { render, screen, within } from '@testing-library/react';
 import CertificationsSection from './CertificationsSection';
-import { certificationGroups } from '../../data/portfolio';
+import { certificationGroups as configuredGroups } from '../../data/portfolio';
 import App from '../../App';
+
+// Fixture so the component is tested even while portfolio.js lists no certifications.
+const certificationGroups = [
+  {
+    title: 'Cloud',
+    items: [
+      { title: 'AWS Knowledge: Serverless', issuer: 'Amazon Web Services', validFrom: '2025-12-16', validUntil: null, url: 'https://example.com/aws' },
+      { title: 'Learning Docker', issuer: 'LinkedIn Learning', validFrom: null, validUntil: null, url: 'https://example.com/docker' },
+    ],
+  },
+  {
+    title: 'Databases',
+    items: [{ title: 'PostgreSQL Fundamentals', issuer: 'Example Academy', validFrom: '2026-03-04', validUntil: null, url: null }],
+  },
+];
 
 const credentials = certificationGroups.flatMap(group => group.items);
 
@@ -62,9 +77,14 @@ test('renders separate Open links with issuer logos and plain-text titles', () =
   });
 });
 
-test('the header links to the rendered certifications section', () => {
+test('the header links to certifications only when some are listed', () => {
   render(<App />);
   const navigation = within(screen.getByRole('navigation', { name: 'Main navigation' }));
-  expect(navigation.getByRole('link', { name: 'Certifications' })).toHaveAttribute('href', '#certifications');
-  expect(screen.getByRole('region', { name: 'Certifications' })).toHaveAttribute('id', 'certifications');
+  if (configuredGroups.length) {
+    expect(navigation.getByRole('link', { name: 'Certifications' })).toHaveAttribute('href', '#certifications');
+    expect(screen.getByRole('region', { name: 'Certifications' })).toHaveAttribute('id', 'certifications');
+  } else {
+    expect(navigation.queryByRole('link', { name: 'Certifications' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Certifications' })).not.toBeInTheDocument();
+  }
 });

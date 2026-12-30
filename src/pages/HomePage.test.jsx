@@ -22,9 +22,9 @@ test('About me displays professional background and personal details', () => {
   const education = about.getAllByRole('listitem');
   expect(education).toHaveLength(portfolio.education.length);
   portfolio.education.forEach((item, index) => {
-    expect(education[index]).toHaveTextContent(item.institution);
-    expect(education[index]).toHaveTextContent(item.period);
-    expect(education[index]).toHaveTextContent(item.qualification);
+    [item.institution, item.period, item.qualification, item.status].filter(Boolean).forEach(text => {
+      expect(education[index]).toHaveTextContent(text);
+    });
   });
   expect(education[0].parentElement.tagName).toBe('OL');
 });
