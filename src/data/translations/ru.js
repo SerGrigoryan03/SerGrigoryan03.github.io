@@ -45,7 +45,7 @@ export default {
     { title: 'Базы данных и поиск' },
     { title: 'Облако и DevOps' },
     { title: 'Frontend' },
-    { title: 'Инструменты' },
+    { title: 'Инструменты', items: ['Git', 'GitHub', 'Jira', 'Postman', 'AI-ассистенты для разработки'] },
   ],
   experience: {
     'ghost-services': {

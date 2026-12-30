@@ -45,7 +45,7 @@ export default {
     { title: 'Տվյալների բազաներ և որոնում' },
     { title: 'Cloud և DevOps' },
     { title: 'Frontend' },
-    { title: 'Գործիքներ' },
+    { title: 'Գործիքներ', items: ['Git', 'GitHub', 'Jira', 'Postman', 'AI օգնականներ ծրագրավորման համար'] },
   ],
   experience: {
     'ghost-services': {

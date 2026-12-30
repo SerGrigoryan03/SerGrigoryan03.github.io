@@ -69,7 +69,7 @@ export const skillGroups = [
   { title: 'Databases & search', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Elasticsearch'] },
   { title: 'Cloud & DevOps', items: ['AWS', 'Docker', 'CI/CD'] },
   { title: 'Front-end', items: ['React.js', 'jQuery', 'Webpack'] },
-  { title: 'Tools', items: ['Git', 'GitHub', 'Jira', 'Postman'] },
+  { title: 'Tools', items: ['Git', 'GitHub', 'Jira', 'Postman', 'AI coding assistants'] },
 ];
 
 // A missing date means it was not specified, not that it never expires.

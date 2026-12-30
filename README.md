@@ -33,7 +33,7 @@ I'm a back-end developer from Gyumri, Armenia, with four years of experience bui
 | **Databases & search** | PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch |
 | **Cloud & DevOps** | AWS, Docker, CI/CD |
 | **Front-end** | React.js, jQuery, Webpack |
-| **Tools** | Git, GitHub, Jira, Postman |
+| **Tools** | Git, GitHub, Jira, Postman, AI coding assistants |
 
 ---
 
