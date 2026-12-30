@@ -3,7 +3,8 @@
 export default {
   portfolio: {
     name: 'Սերգեյ Գրիգորյան',
-    firstName: 'Սերգեյն', // reads "Բարև, ես Սերգեյն եմ" with the hero greeting
+    firstName: 'Սերգեյն',
+    portrait: { alt: 'Սերգեյ Գրիգորյան' }, // reads "Բարև, ես Սերգեյն եմ" with the hero greeting
     role: 'Backend ծրագրավորող',
     summary: 'Node.js-ով և TypeScript-ով ստեղծում եմ հուսալի API-ներ և backend սերվիսներ։',
     currentWork: 'Ներկայումս Backend ծրագրավորող եմ gHost Services LLC-ում։',

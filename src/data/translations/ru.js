@@ -4,6 +4,7 @@ export default {
   portfolio: {
     name: 'Сергей Григорян',
     firstName: 'Сергей',
+    portrait: { alt: 'Сергей Григорян' },
     role: 'Backend-разработчик',
     summary: 'Создаю надёжные API и backend-сервисы на Node.js и TypeScript.',
     currentWork: 'Сейчас — Backend-разработчик в gHost Services LLC.',

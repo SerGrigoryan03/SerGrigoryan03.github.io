@@ -178,6 +178,27 @@
   filter: drop-shadow(-8px 0 12px #a20bff65) drop-shadow(8px 0 12px #00aaff70);
   mask-image: linear-gradient(#000 0%, #000 81%, transparent 100%);
 }
+.photoFrame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 68%;
+  aspect-ratio: 3 / 4;
+  transform: translate(-50%, -52%);
+  padding: 3px;
+  border-radius: 28px;
+  background: linear-gradient(140deg, var(--color-purple), var(--color-blue) 50%, var(--color-cyan));
+  box-shadow:
+    0 0 36px #a20bff45,
+    0 0 64px #00aaff30;
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 25px;
+}
 .portraitPlaceholder {
   display: flex;
   height: 100%;

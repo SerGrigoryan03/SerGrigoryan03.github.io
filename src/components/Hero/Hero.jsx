@@ -36,7 +36,11 @@ export default function Hero({ profile }) {
         <div className={styles.orbitTrack} aria-hidden="true" />
         <div className={styles.secondTrack} aria-hidden="true" />
         <div className={styles.portraitFrame}>
-          {profile.portrait ? (
+          {profile.portrait?.framed ? (
+            <div className={styles.photoFrame}>
+              <img className={styles.photo} src={profile.portrait.src} alt={profile.portrait.alt} width="720" height="960" fetchPriority="high" />
+            </div>
+          ) : profile.portrait ? (
             <img className={styles.portrait} src={profile.portrait.src} alt={profile.portrait.alt} width="864" height="1152" fetchPriority="high" />
           ) : (
             <div className={styles.portraitPlaceholder} aria-label={t('hero.portraitPlaceholder')}><span>{profile.initials}</span><small>{t('hero.portraitSoon')}</small></div>

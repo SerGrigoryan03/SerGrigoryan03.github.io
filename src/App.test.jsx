@@ -30,9 +30,10 @@ test('all main navigation targets exist', () => {
   expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main');
 });
 
-test('missing assets produce honest placeholders, and the generated CV is downloadable', () => {
+test('the hero shows the portrait, and the generated CV is downloadable', () => {
   render(<App />);
-  expect(screen.getByLabelText('Portrait placeholder')).toBeInTheDocument();
+  expect(screen.getByRole('img', { name: portfolio.portrait.alt })).toHaveAttribute('src', portfolio.portrait.src);
+  expect(screen.queryByLabelText('Portrait placeholder')).not.toBeInTheDocument();
   screen.getAllByRole('link', { name: /Download CV/i }).forEach(link => {
     expect(link).toHaveAttribute('href', portfolio.cvUrl);
     expect(link).toHaveAttribute('download');
