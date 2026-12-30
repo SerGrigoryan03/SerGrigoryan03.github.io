@@ -5,7 +5,7 @@ import { portfolio } from '../data/portfolio';
 
 test('About me displays professional background and personal details', () => {
   render(<HomePage />);
-  expect(screen.getByRole('link', { name: 'Explore my work' })).toHaveAttribute('href', '#experience');
+  expect(screen.getByRole('link', { name: 'Explore my work' })).toHaveAttribute('href', portfolio.hero.primaryAction.href);
   expect(screen.getByRole('region', { name: 'Experience' })).toHaveAttribute('id', 'experience');
   const about = within(screen.getByRole('region', { name: 'About me' }));
   expect(about.getByText(portfolio.about)).toBeInTheDocument();

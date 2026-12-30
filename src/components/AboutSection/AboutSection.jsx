@@ -18,7 +18,7 @@ export default function AboutSection({ profile }) {
           <div><p className={styles.eyebrow}>Get to know me</p><h2 id="about-title">About me</h2></div>
         </header>
         <div className={styles.block}>
-          <h3>Frontend Engineer building modern web experiences.</h3>
+          <h3>{profile.aboutHeadline}</h3>
           <p className={styles.bio}>{profile.about}</p>
           <div className={styles.meta}>
             <span><Icon type="location" />{profile.location}</span>

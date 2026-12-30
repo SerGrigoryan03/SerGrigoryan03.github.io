@@ -1,7 +1,12 @@
 {
-  "name": "Sergey Grigoryan | Front-end Engineer",
+  "name": "Sergey Grigoryan | Back-end Developer",
   "short_name": "Sergey Grigoryan",
   "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "16x16 32x32 48x48",
+      "type": "image/x-icon"
+    },
     {
       "src": "logo192.png",
       "sizes": "192x192",

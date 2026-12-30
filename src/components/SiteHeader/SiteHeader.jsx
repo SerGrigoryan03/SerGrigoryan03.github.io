@@ -162,7 +162,6 @@ export default function SiteHeader({ initials, name, navigation, cvUrl }) {
     <header ref={headerRef} className={styles.header} data-menu-collapsed={menuCollapsed} onPointerEnter={event => { if (event.pointerType === 'mouse') setMenuCollapsed(false); }} onTouchStart={() => setMenuCollapsed(false)} onFocusCapture={() => setMenuCollapsed(false)}>
       <a className={styles.brand} href="#home" aria-label={`${name} — home`}>
         <span className={styles.monogram} aria-hidden="true">{initials}</span>
-        {/* <span className={styles.brandName}>{name.split(' ')[0]}</span> */}
       </a>
       <nav id={navigationId} ref={navigationRef} inert={menuCollapsed ? true : undefined} aria-label="Main navigation" className={styles.navigation}>
         {navigation.map(item => <a key={item.href} href={item.href} aria-current={activeSection === item.href ? 'location' : undefined}>{item.label}</a>)}

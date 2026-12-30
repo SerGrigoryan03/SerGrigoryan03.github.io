@@ -5,15 +5,27 @@ export const portfolio = {
   name: 'Sergey Grigoryan',
   firstName: 'Sergey',
   initials: 'SG',
-  role: 'Front-end Engineer',
+  role: 'Back-end Developer',
   experienceYears: '—',
-  primaryTechnologies: ['Technology'],
-  summary: 'A one-line summary of what you build.',
+  primaryTechnologies: ['Node.js'],
+  summary: 'Building reliable APIs and back-end services with Node.js.',
   currentWork: 'Current position',
   portrait: null, // { src: importedImage, alt: 'Sergey Grigoryan' }
-  cvUrl: null, // `${process.env.PUBLIC_URL}/CV.pdf`
-  // Each entry needs a logo mapping in components/Hero/TechnologyOrbit.js.
-  technologies: ['React', 'TypeScript', 'Node.js', 'Git', 'Next.js'],
+  cvUrl: null, // `${import.meta.env.BASE_URL}CV.pdf` for a file in public/
+  // Each entry needs a logo mapping in components/Hero/TechnologyOrbit.jsx.
+  technologies: ['Node.js', 'JavaScript', 'Git', 'GitHub'],
+  hero: {
+    headline: 'I build the systems',
+    highlight: 'behind great products.',
+    tagline: 'APIs, services and data. Built with care.',
+    primaryAction: { label: 'Explore my work', href: '#work' },
+    highlights: [
+      { icon: '</>', title: 'Node.js', subtitle: 'Back-end development' },
+      { icon: '✦', title: 'Company name', subtitle: 'Professional experience' },
+      { icon: '↗', title: 'APIs & services', subtitle: 'Server-side systems' },
+    ],
+  },
+  aboutHeadline: 'Back-end developer building reliable services with Node.js.',
   about: 'Write a short introduction about yourself here.',
   location: 'City, Country',
   dateOfBirth: '', // YYYY-MM-DD
@@ -35,15 +47,18 @@ export const portfolio = {
 export const navigation = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#work' },
   { label: 'Skills', href: '#skills' },
-  // { label: 'Projects', href: '#work' },
   { label: 'Experience', href: '#experience' },
   { label: 'Certifications', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export const skillGroups = [
-  { title: 'Skill group', items: ['Skill', 'Skill', 'Skill'] },
+  { title: 'Languages & runtimes', items: ['Node.js', 'JavaScript'] },
+  { title: 'Frameworks', items: ['Skill'] },
+  { title: 'Databases', items: ['Skill'] },
+  { title: 'Tools', items: ['Git', 'GitHub'] },
 ];
 
 // A missing date means it was not specified, not that it never expires.
@@ -64,9 +79,9 @@ export const projects = [
   {
     id: 'placeholder',
     title: 'Project name',
-    category: 'Project type',
+    category: 'API / service',
     description: 'Describe the project and your contribution.',
-    technologies: ['Technology'],
+    technologies: ['Node.js'],
     image: null, // { src: importedScreenshot, alt: 'Descriptive screenshot text' }
     url: null,
   },

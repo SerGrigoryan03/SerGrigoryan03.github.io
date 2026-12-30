@@ -4,6 +4,8 @@ import typescriptLogo from '../../assets/brands/typescript/typescript.svg';
 import nodejsLogo from '../../assets/brands/nodejs/nodejs.svg';
 import nextjsLogo from '../../assets/brands/nextjs/nextjs.svg';
 import gitLogo from '../../assets/brands/git/git.svg';
+import githubLogo from '../../assets/brands/github/github-white.svg';
+import javascriptLogo from '../../assets/brands/javascript/javascript.svg';
 import styles from './TechnologyOrbit.module.css';
 
 // React Native uses the React atom mark; keep its name visible to distinguish it.
@@ -14,6 +16,8 @@ const logos = {
   'Next.js': nextjsLogo,
   'React Native': reactLogo,
   Git: gitLogo,
+  GitHub: githubLogo,
+  JavaScript: javascriptLogo,
 };
 
 const ORBIT_DURATION_SECONDS = 24;
@@ -63,9 +67,9 @@ export default function TechnologyOrbit({ technologies }) {
           </li>
         ))}
       </ul>
-      {/* <button className={styles.pauseButton} type="button" onClick={() => setPaused(value => !value)} aria-label="Pause technology orbit" aria-pressed={paused}>
+      <button className={styles.pauseButton} type="button" onClick={() => setPaused(value => !value)} aria-label="Pause technology orbit" aria-pressed={paused}>
         {paused ? 'Resume orbit' : 'Pause orbit'}
-      </button> */}
+      </button>
     </>
   );
 }

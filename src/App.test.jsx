@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 import Hero from './components/Hero/Hero';
 import ProjectCard from './components/FeaturedWork/ProjectCard';
@@ -8,6 +8,16 @@ test('renders personal identity', () => {
   render(<App />);
   expect(screen.getByRole('heading', { level: 1, name: /Sergey Grigoryan/i })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Sergey Grigoryan — home' })).toHaveTextContent('SG');
+});
+
+test('featured work lists every project and is linked from the navigation', () => {
+  render(<App />);
+  const work = screen.getByRole('region', { name: 'Featured work' });
+  expect(work).toHaveAttribute('id', 'work');
+  expect(within(work).getAllByRole('article')).toHaveLength(projects.length);
+  projects.forEach(project => expect(within(work).getByRole('heading', { name: project.title })).toBeInTheDocument());
+  const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
+  expect(within(navigation).getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '#work');
 });
 
 test('all main navigation targets exist', () => {
@@ -27,9 +37,10 @@ test('missing assets produce honest placeholders, not broken downloads or social
   expect(screen.queryByRole('navigation', { name: 'Social links' })).not.toBeInTheDocument();
 });
 
-test('hero supports a real portrait when provided', () => {
-  render(<Hero profile={{ ...portfolio, portrait: { src: '/portrait.jpg', alt: 'Sergey portrait' } }} />);
+test('hero supports a real portrait and CV when provided', () => {
+  render(<Hero profile={{ ...portfolio, portrait: { src: '/portrait.jpg', alt: 'Sergey portrait' }, cvUrl: '/cv.pdf' }} />);
   expect(screen.getByRole('img', { name: 'Sergey portrait' })).toHaveAttribute('src', '/portrait.jpg');
+  expect(screen.getByRole('link', { name: 'Download CV' })).toHaveAttribute('download');
   expect(screen.queryByLabelText('Portrait placeholder')).not.toBeInTheDocument();
 });
 
@@ -41,20 +52,25 @@ test('project image and live link are accessible and open safely', () => {
   expect(link).toHaveAttribute('rel', 'noopener noreferrer');
 });
 
-test('technology orbit renders logos evenly spaced around the track', () => {
+test('technology orbit renders logos evenly spaced and can be paused', () => {
   render(<App />);
   const orbit = screen.getByRole('list', { name: 'Core technologies' });
   const badges = within(orbit).getAllByRole('listitem');
   expect(badges).toHaveLength(portfolio.technologies.length);
-  expect(within(orbit).getByText('TypeScript')).toBeInTheDocument();
-  expect(within(orbit).getByText('Node.js')).toBeInTheDocument();
-  expect(within(orbit).getByText('Next.js')).toBeInTheDocument();
+  const step = 1 / badges.length;
   badges.forEach((badge, index) => {
-    expect(parseFloat(badge.style.getPropertyValue('--position'))).toBeCloseTo(index * 20);
-    expect(parseFloat(badge.style.getPropertyValue('--phase'))).toBeCloseTo(-index * 4.8);
+    expect(within(badge).getByText(portfolio.technologies[index])).toBeInTheDocument();
+    expect(parseFloat(badge.style.getPropertyValue('--position'))).toBeCloseTo(index * step * 100);
+    expect(parseFloat(badge.style.getPropertyValue('--phase'))).toBeCloseTo(-index * step * 24);
     expect(badge.querySelector('[data-label]')).toHaveAttribute('data-label', portfolio.technologies[index]);
   });
   badges.forEach(badge => expect(badge.querySelector('img')).toHaveAttribute('alt', ''));
+  const pause = screen.getByRole('button', { name: 'Pause technology orbit' });
+  expect(pause).toHaveAttribute('aria-pressed', 'false');
+  fireEvent.click(pause);
+  expect(orbit).toHaveAttribute('data-paused', 'true');
+  expect(pause).toHaveTextContent('Resume orbit');
+  fireEvent.click(pause);
   expect(orbit).toHaveAttribute('data-paused', 'false');
 });
 

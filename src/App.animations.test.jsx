@@ -2,11 +2,11 @@ import { render } from '@testing-library/react';
 import AOS from 'aos';
 import App from './App';
 
-jest.mock('aos', () => ({ init: jest.fn(), refresh: jest.fn() }));
+vi.mock('aos', () => ({ default: { init: vi.fn(), refresh: vi.fn() } }));
 
 test('initializes one-time AOS animations with reduced-motion support', () => {
   const original = window.matchMedia;
-  window.matchMedia = jest.fn(() => ({ matches: false }));
+  window.matchMedia = vi.fn(() => ({ matches: false }));
   try {
     render(<App />);
     expect(AOS.init).toHaveBeenCalledWith(expect.objectContaining({ duration: 650, once: true, offset: 60 }));

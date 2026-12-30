@@ -1,7 +1,11 @@
+<!-- Generated from src/data/portfolio.js by `npm run readme`. Edit the data file, not this one. -->
+
 <div align="center">
 
 <h1>👋 Hi, I’m Sergey Grigoryan</h1>
-<h3>Front-end Engineer</h3>
+<h3>Back-end Developer</h3>
+
+<p><strong>Node.js</strong></p>
 
 </div>
 
@@ -13,7 +17,7 @@ Write a short introduction about yourself here.
 
 <div align="center">
 
-[Technical skills](#technical-skills) &nbsp; · &nbsp; [Experience](#experience) &nbsp; · &nbsp; [Education](#education) &nbsp; · &nbsp; [Certifications](#certifications) &nbsp; · &nbsp; [Languages](#languages) &nbsp; · &nbsp; [Contact](#contact)
+[Technical skills](#technical-skills) &nbsp; · &nbsp; [Projects](#projects) &nbsp; · &nbsp; [Experience](#experience) &nbsp; · &nbsp; [Education](#education) &nbsp; · &nbsp; [Certifications](#certifications) &nbsp; · &nbsp; [Languages](#languages) &nbsp; · &nbsp; [Contact](#contact)
 
 </div>
 
@@ -23,14 +27,26 @@ Write a short introduction about yourself here.
 
 | Area | Technologies & practices |
 | :--- | :--- |
-| **Skill group** | Skill, Skill, Skill |
+| **Languages & runtimes** | Node.js, JavaScript |
+| **Frameworks** | Skill |
+| **Databases** | Skill |
+| **Tools** | Git, GitHub |
+
+---
+
+## Projects
+
+### Project name
+**API / service** · Node.js
+
+Describe the project and your contribution.
 
 ---
 
 ## Experience
 
 ### Company name — Role
-**Start – End · Project name**
+**Start — End · Project name**
 
 - Describe what you built and the impact it had.
 
@@ -43,6 +59,8 @@ Write a short introduction about yourself here.
    Start — End
 
    Degree or qualification
+
+---
 
 ## Certifications
 

@@ -25,16 +25,16 @@ beforeEach(() => {
   Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
   Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1024 });
   Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 2400 });
-  jest.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
     pendingFrame = callback;
     return 1;
   });
-  jest.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+  vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
 });
 
 afterEach(() => {
   sections.forEach(section => section.remove());
-  jest.restoreAllMocks();
+  vi.restoreAllMocks();
 });
 
 function mountHeader() {
@@ -101,7 +101,7 @@ function mockScrollableMenu() {
   Object.defineProperty(menu, 'clientWidth', { configurable: true, value: 200 });
   Object.defineProperty(menu, 'scrollWidth', { configurable: true, value: 500 });
   menu.getBoundingClientRect = () => ({ left: 16, right: 216 });
-  menu.scrollTo = jest.fn(({ left }) => { menu.scrollLeft = left; });
+  menu.scrollTo = vi.fn(({ left }) => { menu.scrollLeft = left; });
   return menu;
 }
 

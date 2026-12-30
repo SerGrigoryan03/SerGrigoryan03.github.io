@@ -3,29 +3,29 @@ import CosmicScene from './CosmicScene';
 import styles from './Hero.module.css';
 
 export default function Hero({ profile }) {
+  const { hero } = profile;
   return (
     <section id="home" className={styles.hero} aria-labelledby="hero-title">
       <CosmicScene />
       <div className={styles.copy}>
-        {/* <p className={styles.role}><span aria-hidden="true" />{profile.role}</p> */}
-        <h1 id="hero-title" aria-label={`Hi, I'm ${profile.name}. I build digital experiences.`}>
+        <h1 id="hero-title" aria-label={`Hi, I'm ${profile.name}. ${hero.headline} ${hero.highlight}`}>
           <span className={styles.greeting}>Hi, I'm <span className={styles.name}>{profile.firstName || profile.name}</span></span>
-          <span className={styles.headline}>I turn ideas into</span>
-          <span className={styles.gradientText}>digital experiences.</span>
+          <span className={styles.headline}>{hero.headline}</span>
+          <span className={styles.gradientText}>{hero.highlight}</span>
         </h1>
-        <p className={styles.tagline}>For web and mobile. Built with care.</p>
+        <p className={styles.tagline}>{hero.tagline}</p>
         <span className={styles.divider} aria-hidden="true" />
         <p className={styles.summary}>{profile.summary}</p>
         <p className={styles.currentWork}>{profile.currentWork}</p>
         <div className={styles.actions}>
-          <a className={styles.primaryAction} href="#experience">Explore my work <span aria-hidden="true">→</span></a>
+          <a className={styles.primaryAction} href={hero.primaryAction.href}>{hero.primaryAction.label} <span aria-hidden="true">→</span></a>
           <a className={styles.secondaryAction} href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
-          {/* {profile.cvUrl && <a className={styles.cvAction} href={profile.cvUrl} download>Download CV <span aria-hidden="true">↓</span></a>} */}
+          {profile.cvUrl && <a className={styles.cvAction} href={profile.cvUrl} download>Download CV <span aria-hidden="true">↓</span></a>}
         </div>
         <ul className={styles.highlights} aria-label="Engineering focus">
-          <li><span aria-hidden="true">&lt;/&gt;</span><div><strong>React & Next.js</strong><small>Web development</small></div></li>
-          <li><span aria-hidden="true">✦</span><div><strong>Company name</strong><small>Professional experience</small></div></li>
-          <li><span aria-hidden="true">↗</span><div><strong>Web & mobile</strong><small>Cross-platform development</small></div></li>
+          {hero.highlights.map(item => (
+            <li key={item.title}><span aria-hidden="true">{item.icon}</span><div><strong>{item.title}</strong><small>{item.subtitle}</small></div></li>
+          ))}
         </ul>
       </div>
       <div className={styles.visual}>
@@ -41,7 +41,6 @@ export default function Hero({ profile }) {
         </div>
         <TechnologyOrbit technologies={profile.technologies} />
       </div>
-      {/* <a className={styles.scrollPrompt} href="#work"><span className={styles.mouse} aria-hidden="true"><i /></span>Scroll to explore</a> */}
     </section>
   );
 }

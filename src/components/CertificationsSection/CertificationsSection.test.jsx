@@ -68,25 +68,3 @@ test('the header links to the rendered certifications section', () => {
   expect(navigation.getByRole('link', { name: 'Certifications' })).toHaveAttribute('href', '#certifications');
   expect(screen.getByRole('region', { name: 'Certifications' })).toHaveAttribute('id', 'certifications');
 });
-
-test('the README includes every credential with the same link, issuer, and dates', () => {
-  const fs = require('fs');
-  const path = require('path');
-  const readme = fs.readFileSync(path.join(process.cwd(), 'README.md'), 'utf8');
-  // README uses fixed month abbreviations; Intl may render September as Sept.
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const format = value => {
-    if (!value) return 'Not specified';
-    const [year, month, day] = value.split('-');
-    return `${Number(day)} ${months[Number(month) - 1]} ${year}`;
-  };
-  credentials.forEach(credential => {
-    const title = credential.url ? `[${credential.title}](${credential.url})` : credential.title;
-    expect(readme).toContain(`| ${title} | ${credential.issuer} | ${format(credential.validFrom)} | ${format(credential.validUntil)} |`);
-  });
-  expect(readme).not.toContain('(#training)');
-  ['Contentstack', 'Rovo', 'Tackling Climate Risk'].forEach(removed => {
-    expect(readme).not.toContain(removed);
-    expect(credentials.some(credential => credential.title.includes(removed))).toBe(false);
-  });
-});

@@ -46,12 +46,6 @@
   -webkit-background-clip: text;
   color: transparent;
 }
-.brandName {
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 0.95rem;
-  font-weight: 750;
-}
 .navigation {
   display: flex;
   gap: clamp(1rem, 2.2vw, 2rem);
@@ -200,9 +194,6 @@
   }
 }
 @media (max-width: 420px) {
-  .brandName {
-    font-size: 0.8rem;
-  }
   .navigation a {
     font-size: 0.8rem;
   }
