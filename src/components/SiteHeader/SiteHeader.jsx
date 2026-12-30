@@ -1,7 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import styles from './SiteHeader.module.css';
+import { useLocale } from '../../i18n/LocaleContext';
+import { LOCALES } from '../../i18n/locales';
 
 export default function SiteHeader({ initials, name, navigation, cvUrl }) {
+  const { t, locale } = useLocale();
   const [activeSection, setActiveSection] = useState('#home');
 
   const headerRef = useRef(null);
@@ -160,13 +163,20 @@ export default function SiteHeader({ initials, name, navigation, cvUrl }) {
 
   return (
     <header ref={headerRef} className={styles.header} data-menu-collapsed={menuCollapsed} onPointerEnter={event => { if (event.pointerType === 'mouse') setMenuCollapsed(false); }} onTouchStart={() => setMenuCollapsed(false)} onFocusCapture={() => setMenuCollapsed(false)}>
-      <a className={styles.brand} href="#home" aria-label={`${name} — home`}>
+      <a className={styles.brand} href="#home" aria-label={t('header.home', { name })}>
         <span className={styles.monogram} aria-hidden="true">{initials}</span>
       </a>
-      <nav id={navigationId} ref={navigationRef} inert={menuCollapsed ? true : undefined} aria-label="Main navigation" className={styles.navigation}>
+      <nav id={navigationId} ref={navigationRef} inert={menuCollapsed ? true : undefined} aria-label={t('header.navigation')} className={styles.navigation}>
         {navigation.map(item => <a key={item.href} href={item.href} aria-current={activeSection === item.href ? 'location' : undefined}>{item.label}</a>)}
       </nav>
-      {cvUrl ? <a className={styles.download} href={cvUrl} download>Download CV <span aria-hidden="true">↓</span></a> : <button className={styles.download} type="button" disabled title="CV file coming soon">Download CV <span aria-hidden="true">↓</span></button>}
+      <div className={styles.actions}>
+        <nav aria-label={t('header.language')} className={styles.languages}>
+          {LOCALES.map(item => (
+            <a key={item.code} href={item.path} hrefLang={item.code} lang={item.code} title={item.name} aria-current={item.code === locale.code ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+        {cvUrl ? <a className={styles.download} href={cvUrl} download>{t('cv.download')} <span aria-hidden="true">↓</span></a> : <button className={styles.download} type="button" disabled title={t('cv.soon')}>{t('cv.download')} <span aria-hidden="true">↓</span></button>}
+      </div>
     </header>
   );
 }

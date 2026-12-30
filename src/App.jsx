@@ -1,9 +1,16 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import HomePage from './pages/HomePage';
+import { LocaleContext, createLocaleValue } from './i18n/LocaleContext';
 
-export default function App() {
+export default function App({ locale = 'en' }) {
+  const value = useMemo(() => createLocaleValue(locale), [locale]);
+
+  useEffect(() => {
+    document.documentElement.lang = value.locale.code;
+  }, [value]);
+
   useEffect(() => {
     AOS.init({
       duration: 650,
@@ -16,5 +23,9 @@ export default function App() {
     AOS.refresh();
   }, []);
 
-  return <HomePage />;
+  return (
+    <LocaleContext.Provider value={value}>
+      <HomePage />
+    </LocaleContext.Provider>
+  );
 }

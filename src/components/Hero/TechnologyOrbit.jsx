@@ -8,6 +8,7 @@ import githubLogo from '../../assets/brands/github/github-white.svg';
 import javascriptLogo from '../../assets/brands/javascript/javascript.svg';
 import { siDocker, siMongodb, siNestjs, siPostgresql, siRedis } from 'simple-icons';
 import styles from './TechnologyOrbit.module.css';
+import { useLocale } from '../../i18n/LocaleContext';
 
 // simple-icons ships single-path marks; render them in their brand colour.
 const brandIcon = icon => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#${icon.hex}" d="${icon.path}"/></svg>`)}`;
@@ -51,10 +52,11 @@ function getOrbitStyles(index, count) {
 
 export default function TechnologyOrbit({ technologies }) {
   const [paused, setPaused] = useState(false);
+  const { t } = useLocale();
 
   return (
     <>
-      <ul className={styles.orbit} aria-label="Core technologies" data-paused={paused} style={{ '--orbit-duration': `${ORBIT_DURATION_SECONDS}s`, '--spin-duration': `${SPIN_DURATION_SECONDS}s` }}>
+      <ul className={styles.orbit} aria-label={t('orbit.label')} data-paused={paused} style={{ '--orbit-duration': `${ORBIT_DURATION_SECONDS}s`, '--spin-duration': `${SPIN_DURATION_SECONDS}s` }}>
         {technologies.map((technology, index) => (
           <li key={technology} className={styles.badge} style={getOrbitStyles(index, technologies.length)}>
             <div className={styles.tile}>
@@ -76,8 +78,8 @@ export default function TechnologyOrbit({ technologies }) {
           </li>
         ))}
       </ul>
-      <button className={styles.pauseButton} type="button" onClick={() => setPaused(value => !value)} aria-label="Pause technology orbit" aria-pressed={paused}>
-        {paused ? 'Resume orbit' : 'Pause orbit'}
+      <button className={styles.pauseButton} type="button" onClick={() => setPaused(value => !value)} aria-label={t('orbit.pauseLabel')} aria-pressed={paused}>
+        {paused ? t('orbit.resume') : t('orbit.pause')}
       </button>
     </>
   );

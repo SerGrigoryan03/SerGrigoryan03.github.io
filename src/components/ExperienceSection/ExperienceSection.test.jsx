@@ -7,13 +7,13 @@ test('renders every role and date in the experience timeline', () => {
   const section = within(screen.getByRole('region', { name: 'Experience' }));
   expect(section.getAllByRole('listitem')).toHaveLength(experience.length);
   experience.forEach(job => {
-    const card = section.getByText(job.project).closest('article');
+    const card = section.getByRole('heading', { level: 3, name: job.role }).closest('article');
     expect(card).toHaveAttribute('aria-label', `${job.role} at ${job.company}`);
     expect(card).toHaveAttribute('data-aos', 'fade-up');
     const entry = within(card);
     expect(entry.getByRole('heading', { level: 3, name: job.role })).toBeInTheDocument();
     expect(entry.getByText(job.company)).toBeInTheDocument();
-    expect(entry.getByText(job.project)).toBeInTheDocument();
+    if (job.project) expect(entry.getByText(job.project)).toBeInTheDocument();
     expect(entry.getByText(job.description)).toBeInTheDocument();
     expect(section.getByText(job.period)).toBeInTheDocument();
   });
@@ -24,7 +24,7 @@ test('renders every role and date in the experience timeline', () => {
 });
 
 test('renders employment badges and safe external links only when supplied', () => {
-  const job = { ...experience[0], employmentType: 'Full-time', url: 'https://example.com/project' };
+  const job = { ...experience[0], project: 'Example project', employmentType: 'Full-time', url: 'https://example.com/project' };
   render(<ExperienceSection experience={[job]} />);
   expect(screen.getByText('Full-time')).toBeInTheDocument();
   const link = screen.getByRole('link', { name: `Open ${job.project} (opens in a new tab)` });

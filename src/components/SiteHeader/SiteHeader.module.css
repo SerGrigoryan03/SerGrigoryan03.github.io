@@ -82,6 +82,37 @@
     0 0 14px var(--color-blue),
     0 3px 14px var(--color-purple);
 }
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+.languages {
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+.languages a {
+  min-width: 2.1rem;
+  padding: 0.3rem 0.45rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-muted);
+  transition: color var(--motion-duration), background var(--motion-duration);
+}
+.languages a:hover {
+  color: var(--color-text);
+}
+.languages a[aria-current] {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
 .download {
   display: inline-flex;
   justify-content: center;
@@ -196,6 +227,13 @@
 @media (max-width: 420px) {
   .navigation a {
     font-size: 0.8rem;
+  }
+  .actions {
+    gap: 0.5rem;
+  }
+  .languages a {
+    min-width: 1.8rem;
+    padding: 0.3rem 0.3rem;
   }
   .download {
     padding: 0.45rem 0.8rem;

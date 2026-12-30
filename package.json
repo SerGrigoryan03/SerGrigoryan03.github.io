@@ -4,14 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "start": "vite",
-    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
+    "dev": "npm run cv && vite",
+    "start": "npm run dev",
+    "build": "npm run cv && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
-    "readme": "vite-node scripts/generate-readme.js"
+    "readme": "vite-node scripts/generate-readme.js",
+    "cv": "vite-node scripts/generate-cv.js"
   },
   "dependencies": {
     "aos": "^2.3.4",
@@ -31,6 +32,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.1",
     "jsdom": "^29.1.1",
+    "pdfkit": "^0.21.0",
     "vite": "^8.4.6",
     "vite-node": "^6.0.0",
     "vitest": "^5.1.2"

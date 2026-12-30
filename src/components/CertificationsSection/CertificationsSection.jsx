@@ -2,6 +2,7 @@ import googleLogo from '../../assets/brands/google.svg';
 import awsLogo from '../../assets/brands/aws.svg';
 import linkedinLogo from '../../assets/brands/linkedin.svg';
 import styles from './CertificationsSection.module.css';
+import { useLocale } from '../../i18n/LocaleContext';
 
 const issuerLogos = {
   Google: googleLogo,
@@ -10,20 +11,19 @@ const issuerLogos = {
   'LinkedIn Learning': linkedinLogo,
 };
 
-const dateFormatter = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-});
-
 function CredentialDate({ value }) {
-  if (!value) return 'Not specified';
-  return <time dateTime={value}>{dateFormatter.format(new Date(`${value}T00:00:00Z`))}</time>;
+  const { t, locale } = useLocale();
+  if (!value) return t('certifications.notSpecified');
+  const format = new Intl.DateTimeFormat(locale.intl, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  return <time dateTime={value}>{format.format(new Date(`${value}T00:00:00Z`))}</time>;
 }
 
 export default function CertificationsSection({ groups }) {
+  const { t } = useLocale();
   return (
     <section id="certifications" className={styles.section} aria-labelledby="certifications-title">
-      <h2 id="certifications-title">Certifications</h2>
-      <p className={styles.note}>Professional certifications and course credentials. Dates and certificate links are shown where provided.</p>
+      <h2 id="certifications-title">{t('certifications.title')}</h2>
+      <p className={styles.note}>{t('certifications.note')}</p>
       {groups.map(group => (
         <div key={group.title} className={styles.group}>
           <h3>{group.title}</h3>
@@ -46,7 +46,7 @@ export default function CertificationsSection({ groups }) {
                           <path fill="currentColor" d="M12 2 3 5v6c0 5.2 3.8 9.4 9 11 5.2-1.6 9-5.8 9-11V5l-9-3Z" />
                           <path d="m7.5 11.5 3 3 6-6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
-                        Verified
+                        {t('certifications.verified')}
                       </span>
                     </div>
                     <h4>{credential.title}</h4>
@@ -59,10 +59,10 @@ export default function CertificationsSection({ groups }) {
                       <path d="M7 3v4M17 3v4M3 11h18M7 15h2M11 15h2M15 15h2M7 18h2M11 18h2" />
                     </svg>
                     <dl className={styles.dates}>
-                      <div><dt>Valid from</dt><dd><CredentialDate value={credential.validFrom} /></dd></div>
+                      <div><dt>{t('certifications.validFrom')}</dt><dd><CredentialDate value={credential.validFrom} /></dd></div>
                     </dl>
                     </div>
-                    {credential.url && <a className={styles.openButton} href={credential.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${credential.title} (opens in a new tab)`}>Open</a>}
+                    {credential.url && <a className={styles.openButton} href={credential.url} target="_blank" rel="noopener noreferrer" aria-label={t('certifications.openLabel', { title: credential.title })}>{t('certifications.open')}</a>}
                   </div>
                 </div>
               </li>

@@ -1,4 +1,5 @@
 import styles from './AboutSection.module.css';
+import { useLocale } from '../../i18n/LocaleContext';
 
 function Icon({ type }) {
   const paths = {
@@ -11,11 +12,12 @@ function Icon({ type }) {
 }
 
 export default function AboutSection({ profile }) {
+  const { t, locale } = useLocale();
   return (
     <section id="about" className={styles.section} aria-labelledby="about-title">
       <div className={styles.panel}>
         <header className={styles.header}>
-          <div><p className={styles.eyebrow}>Get to know me</p><h2 id="about-title">About me</h2></div>
+          <div><p className={styles.eyebrow}>{t('about.eyebrow')}</p><h2 id="about-title">{t('about.title')}</h2></div>
         </header>
         <div className={styles.block}>
           <h3>{profile.aboutHeadline}</h3>
@@ -26,14 +28,14 @@ export default function AboutSection({ profile }) {
           </div>
         </div>
         <div className={styles.block}>
-          <h3>Professional Highlights</h3>
+          <h3>{t('about.highlights')}</h3>
           <dl className={styles.highlights}>
-            <div><Icon type="code" /><dd>{profile.experienceYears}</dd><dt>Years of experience</dt></div>
-            <div><Icon type="work" /><dd className={styles.stack}>{profile.primaryTechnologies.map(technology => <span key={technology}>{technology}</span>)}</dd><dt>Primary ecosystem</dt></div>
+            <div><Icon type="code" /><dd>{profile.experienceYears}</dd><dt>{t('about.years')}</dt></div>
+            <div><Icon type="work" /><dd className={styles.stack}>{profile.primaryTechnologies.map(technology => <span key={technology}>{technology}</span>)}</dd><dt>{t('about.ecosystem')}</dt></div>
           </dl>
         </div>
         <div className={styles.block}>
-          <h3>Education</h3>
+          <h3>{t('about.education')}</h3>
           <ol className={styles.education}>
             {profile.education.map(item => <li key={item.institution}>
               <div className={styles.educationHeading}>
@@ -46,12 +48,12 @@ export default function AboutSection({ profile }) {
           </ol>
         </div>
         <div className={styles.block}>
-          <h3>Languages</h3>
+          <h3>{t('about.languages')}</h3>
           <div className={styles.languages}>{profile.languages.map(language => <span key={language}>{language}</span>)}</div>
         </div>
         {(profile.dateOfBirth || profile.drivingLicence) && <dl className={styles.personal}>
-          {profile.dateOfBirth && <div><dt>Date of birth</dt><dd><time dateTime={profile.dateOfBirth}>{new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${profile.dateOfBirth}T00:00:00Z`))}</time></dd></div>}
-          {profile.drivingLicence && <div><dt>Driving licence</dt><dd>{profile.drivingLicence}</dd></div>}
+          {profile.dateOfBirth && <div><dt>{t('about.dateOfBirth')}</dt><dd><time dateTime={profile.dateOfBirth}>{new Intl.DateTimeFormat(locale.intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${profile.dateOfBirth}T00:00:00Z`))}</time></dd></div>}
+          {profile.drivingLicence && <div><dt>{t('about.drivingLicence')}</dt><dd>{profile.drivingLicence}</dd></div>}
         </dl>}
       </div>
     </section>

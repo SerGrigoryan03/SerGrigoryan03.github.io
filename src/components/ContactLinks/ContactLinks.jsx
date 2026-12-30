@@ -3,6 +3,7 @@ import linkedinLogo from '../../assets/brands/linkedin.svg';
 import whatsappLogo from '../../assets/brands/whatsapp/whatsapp.svg';
 import githubLogo from '../../assets/brands/github/github.svg';
 import styles from './ContactLinks.module.css';
+import { useLocale } from '../../i18n/LocaleContext';
 
 const platforms = [
   { key: 'telegram', label: 'Telegram', logo: telegramLogo, color: '#26A5E4' },
@@ -20,15 +21,16 @@ function ContactIcon({ type }) {
 }
 
 export default function ContactLinks({ contact, compact = false }) {
+  const { t } = useLocale();
   const links = [
-    ...(contact.email ? [{ key: 'email', label: 'Email', detail: contact.email, url: `mailto:${contact.email}` }] : []),
-    ...(contact.phone ? [{ key: 'phone', label: 'Phone', detail: contact.phone, url: `tel:${contact.phone}` }] : []),
+    ...(contact.email ? [{ key: 'email', label: t('contact.email'), detail: contact.email, url: `mailto:${contact.email}` }] : []),
+    ...(contact.phone ? [{ key: 'phone', label: t('contact.phone'), detail: contact.phone, url: `tel:${contact.phone}` }] : []),
     ...platforms.filter(platform => contact[platform.key]).map(platform => ({ ...platform, url: contact[platform.key] })),
   ];
   if (!links.length) return null;
 
   return (
-    <nav className={compact ? styles.compact : styles.links} aria-label={compact ? 'Social links' : 'Contact methods'}>
+    <nav className={compact ? styles.compact : styles.links} aria-label={compact ? t('contact.social') : t('contact.methods')}>
       {links.map(link => {
         const external = link.url.startsWith('https://');
         return (

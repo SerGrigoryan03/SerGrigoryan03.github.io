@@ -30,10 +30,13 @@ test('all main navigation targets exist', () => {
   expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main');
 });
 
-test('missing assets produce honest placeholders, not broken downloads or social links', () => {
+test('missing assets produce honest placeholders, and the generated CV is downloadable', () => {
   render(<App />);
   expect(screen.getByLabelText('Portrait placeholder')).toBeInTheDocument();
-  expect(screen.queryByRole('link', { name: /Download CV/i })).not.toBeInTheDocument();
+  screen.getAllByRole('link', { name: /Download CV/i }).forEach(link => {
+    expect(link).toHaveAttribute('href', portfolio.cvUrl);
+    expect(link).toHaveAttribute('download');
+  });
   expect(screen.queryByRole('navigation', { name: 'Social links' })).not.toBeInTheDocument();
 });
 
@@ -79,7 +82,6 @@ test('reference navigation leads to real skills and experience content', () => {
   expect(screen.getByRole('region', { name: 'My toolkit' })).toBeInTheDocument();
   const section = screen.getByRole('region', { name: 'Experience' });
   expect(within(section).getAllByRole('article')).toHaveLength(experience.length);
-  expect(screen.getByRole('button', { name: /Download CV/i })).toBeDisabled();
   expect(screen.queryByText(/5\+ years|20\+ projects|100%/i)).not.toBeInTheDocument();
 });
 
@@ -88,12 +90,24 @@ test('hero retains its placeholder when no portrait is configured', () => {
   expect(screen.getByLabelText('Portrait placeholder')).toBeInTheDocument();
 });
 
+test('project highlights describe the back-end work', () => {
+  render(<ProjectCard project={{ ...projects[0], highlights: ['Built the sync service.', 'Designed the REST API.'] }} />);
+  expect(screen.getByText('Built the sync service.')).toBeInTheDocument();
+  expect(screen.getByText('Designed the REST API.')).toBeInTheDocument();
+});
+
 test('projects without a public URL do not create fake links', () => {
   render(<ProjectCard project={{ ...projects[0], url: null }} />);
   expect(screen.queryByRole('link')).not.toBeInTheDocument();
 });
 
-test('projects without an image show a placeholder', () => {
-  render(<ProjectCard project={{ ...projects[0], image: null }} />);
+test('projects with a logo but no screenshot show the logo', () => {
+  render(<ProjectCard project={{ ...projects[0], image: null, logo: { src: '/logo.svg', alt: 'Example logo' } }} />);
+  expect(screen.getByRole('img', { name: 'Example logo' })).toHaveAttribute('src', '/logo.svg');
+  expect(screen.queryByText('Project image coming soon')).not.toBeInTheDocument();
+});
+
+test('projects without an image or logo show a placeholder', () => {
+  render(<ProjectCard project={{ ...projects[0], image: null, logo: null }} />);
   expect(screen.getByText('Project image coming soon')).toBeInTheDocument();
 });

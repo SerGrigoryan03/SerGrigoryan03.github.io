@@ -7,6 +7,8 @@ const formatDate = value => {
   return `${Number(day)} ${MONTHS[Number(month) - 1]} ${year}`;
 };
 
+const SITE_URL = 'https://sergrigoryan03.github.io/';
+
 const link = (text, url) => (url ? `[${text}](${url})` : text);
 
 const anchor = title => `#${title.toLowerCase().replace(/[^a-z0-9 -]/g, '').trim().replace(/\s+/g, '-')}`;
@@ -20,6 +22,8 @@ function contactLines(contact) {
     contact.linkedin && `- **LinkedIn:** [${handle(contact.linkedin)}](${contact.linkedin})`,
     contact.whatsapp && `- **WhatsApp:** [Open chat](${contact.whatsapp})`,
     contact.github && `- **GitHub:** [${handle(contact.github)}](${contact.github})`,
+    `- **Website:** [${SITE_URL.replace(/^https:\/\/|\/$/g, '')}](${SITE_URL})`,
+    `- **CV:** [Download PDF](${SITE_URL}CV.pdf)`,
   ].filter(Boolean);
 }
 
@@ -64,12 +68,13 @@ export function renderReadme({ portfolio, skillGroups, experience, projects, cer
     lines.push('---', '', '## Projects', '');
     projects.forEach(project => {
       lines.push(`### ${link(project.title, project.url)}`, `**${project.category}** · ${project.technologies.join(', ')}`, '', project.description, '');
+      if (project.highlights?.length) lines.push(...project.highlights.map(item => `- ${item}`), '');
     });
   }
 
   lines.push('---', '', '## Experience', '');
   experience.forEach(job => {
-    lines.push(`### ${job.company} — ${job.role}`, `**${job.period} · ${job.project}**`, '', `- ${job.description}`, '');
+    lines.push(`### ${job.company} — ${job.role}`, `**${[job.period, job.project].filter(Boolean).join(' · ')}**`, '', `- ${job.description}`, '');
   });
 
   lines.push('---', '', '## Education', '');
@@ -90,5 +95,27 @@ export function renderReadme({ portfolio, skillGroups, experience, projects, cer
   }
 
   lines.push('---', '', '## Languages', '', portfolio.languages.join(' · '), '', '---', '', '## Contact', '', ...contactLines(portfolio.contact));
+  return `${lines.join('\n')}\n`;
+}
+
+// Short README for the GitHub profile repository (github.com/SerGrigoryan03/SerGrigoryan03).
+export function renderProfileReadme({ portfolio, projects }) {
+  const stack = [...new Set([...portfolio.primaryTechnologies, ...portfolio.technologies])];
+  const lines = [
+    '<!-- Generated from SerGrigoryan03.github.io/src/data/portfolio.js by `npm run readme`. -->',
+    '',
+    `## 👋 Hi, I’m ${portfolio.firstName}`,
+    '',
+    `**${portfolio.role}** from ${portfolio.location}. ${portfolio.summary}`,
+    '',
+    `- 💼 ${portfolio.currentWork}`,
+    `- 🛠️ ${stack.join(' · ')}`,
+    `- 🌐 Portfolio: [${SITE_URL.replace(/^https:\/\/|\/$/g, '')}](${SITE_URL}) · [CV](${SITE_URL}CV.pdf)`,
+    '',
+  ];
+  if (projects.length) {
+    lines.push('### Projects', '', ...projects.map(project => `- ${link(`**${project.title}**`, project.url)} — ${project.description}`), '');
+  }
+  lines.push('### Contact', '', ...contactLines(portfolio.contact).filter(line => !line.includes('**GitHub:**')));
   return `${lines.join('\n')}\n`;
 }

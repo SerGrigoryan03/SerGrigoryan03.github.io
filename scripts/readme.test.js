@@ -1,11 +1,16 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs';
 import * as data from '../src/data/portfolio.js';
-import { renderReadme } from './readme.js';
+import { renderProfileReadme, renderReadme } from './readme.js';
 
 test('README.md is up to date with src/data/portfolio.js (run `npm run readme`)', () => {
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
   expect(readme).toBe(renderReadme(data));
+});
+
+test('profile/README.md is up to date with src/data/portfolio.js (run `npm run readme`)', () => {
+  const readme = readFileSync(new URL('../profile/README.md', import.meta.url), 'utf8');
+  expect(readme).toBe(renderProfileReadme(data));
 });
 
 test('credentials are listed with their links, issuers, and dates', () => {
